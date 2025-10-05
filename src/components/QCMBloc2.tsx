@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronRight, CheckCircle, XCircle, AlertCircle, RotateCcw, Trophy, Award, Target, CheckCircle2 } from 'lucide-react';
 
 /**
- * QCM Interactif — Bloc 2 : Actualisation du métier du pharmacien
+ * QCM Interactif - Bloc 2 : Actualisation du métier du pharmacien
  * Thèmes couverts : Femme enceinte • Opioïdes • Asthme • AVK • AOD
  * Modèle interactif (clair) : progression, feedback immédiat, explications, stats par catégorie, timer, restart.
  * Footer : © Contenu réalisé par le Docteur Dan Amzallag.
@@ -31,7 +31,7 @@ type QuestionMulti = {
 type Question = QuestionSingle | QuestionMulti;
 
 const questions: Question[] = [
-  // ——— Femme enceinte (3)
+  // Femme enceinte (3)
   {
     id: 1,
     type: 'single',
@@ -47,7 +47,7 @@ const questions: Question[] = [
     category: 'Femme enceinte',
     question: 'Conseils prioritaires à rappeler (plusieurs réponses) :',
     options: [
-      'Pas d'automédication sans avis pharmaceutique',
+      'Pas d\'automédication sans avis pharmaceutique',
       'Signalement immédiat de tout saignement ou douleur abdominale inhabituelle',
       'Association systématique huiles essentielles',
       'Carnet de suivi et calendrier vaccinal à jour'
@@ -70,17 +70,17 @@ const questions: Question[] = [
     explanation: "Les AINS sont contre-indiqués au 3e trimestre (risque de fermeture du canal artériel, insuffisance rénale fœtale, hémorragies)."
   },
 
-  // ——— Opioïdes (3)
+  // Opioïdes (3)
   {
     id: 4,
     type: 'multi',
     category: 'Opioïdes antalgiques',
-    question: 'Bonnes pratiques à l'initiation d'un opioïde (plusieurs réponses) :',
+    question: 'Bonnes pratiques à l\'initiation d\'un opioïde (plusieurs réponses) :',
     options: [
       'Informer sur somnolence et conduite automobile',
       'Prévenir la constipation (laxatif conseillé)',
-      'Conseiller de doubler la dose en cas de douleur persistante d'emblée',
-      'Évaluer interactions et co‑médications sédatives'
+      'Conseiller de doubler la dose en cas de douleur persistante d\'emblée',
+      'Évaluer interactions et co-médications sédatives'
     ],
     correctAnswers: [0, 1, 3],
     explanation: "Information sécurité (somnolence), prévention systématique de la constipation, revue médicamenteuse et interactions ; pas d'escalade anarchique."
@@ -89,7 +89,7 @@ const questions: Question[] = [
     id: 5,
     type: 'single',
     category: 'Opioïdes antalgiques',
-    question: 'Signe d'alerte d'un surdosage opioïde nécessitant une prise en charge urgente :',
+    question: 'Signe d\'alerte d\'un surdosage opioïde nécessitant une prise en charge urgente :',
     options: ['Myosis + bradypnée + somnolence profonde', 'Toux sèche isolée', 'Rhinorrhée', 'Prurit cutané léger'],
     correct: 0,
     explanation: "La triade myosis, dépression respiratoire, somnolence profonde évoque un surdosage. Appel urgence et conduite adaptée."
@@ -100,29 +100,29 @@ const questions: Question[] = [
     category: 'Opioïdes antalgiques',
     question: 'À propos du tramadol :',
     options: [
-      'C'est sans risque d'interactions',
+      'C\'est sans risque d\'interactions',
       'Peut majorer le risque de syndrome sérotoninergique avec certains antidépresseurs',
       'Toujours associé à un AINS',
-      'N'entraîne jamais de somnolence'
+      'N\'entraîne jamais de somnolence'
     ],
     correct: 1,
-    explanation: "Le tramadol a un risque sérotoninergique (ISRS/IMAO/IRSNa…) et peut entraîner somnolence ; l'association systématique aux AINS n'est pas une règle."
+    explanation: "Le tramadol a un risque sérotoninergique (ISRS/IMAO/IRSNa) et peut entraîner somnolence ; l'association systématique aux AINS n'est pas une règle."
   },
 
-  // ——— Asthme (3)
+  // Asthme (3)
   {
     id: 7,
     type: 'multi',
     category: 'Asthme',
     question: 'Points clés du suivi officinal (plusieurs réponses) :',
     options: [
-      'Vérification régulière de la technique d'inhalation',
-      'Repérage d'un sur‑usage de SABA (≥3 boîtes/an)',
+      'Vérification régulière de la technique d\'inhalation',
+      'Repérage d\'un sur-usage de SABA (≥3 boîtes/an)',
       'Arrêt arbitraire des CSI dès amélioration',
-      'Plan d'action écrit et adhésion'
+      'Plan d\'action écrit et adhésion'
     ],
     correctAnswers: [0, 1, 3],
-    explanation: "Technique d'inhalation = déterminante ; sur‑usage de SABA est un signal de risque ; le traitement de fond ne s'arrête pas sans avis."
+    explanation: "Technique d'inhalation = déterminante ; sur-usage de SABA est un signal de risque ; le traitement de fond ne s'arrête pas sans avis."
   },
   {
     id: 8,
@@ -132,8 +132,8 @@ const questions: Question[] = [
     options: [
       '"Le traitement de fond (CSI ± LABA) se prend tous les jours, même sans symptômes."',
       '"Le SABA est à prendre systématiquement avant chaque sortie."',
-      '"Les inhalateurs n'influencent pas l'adhésion."',
-      '"Un seul passage à l'officine suffit pour apprendre la technique."'
+      '"Les inhalateurs n\'influencent pas l\'adhésion."',
+      '"Un seul passage à l\'officine suffit pour apprendre la technique."'
     ],
     correct: 0,
     explanation: "Le contrôle repose sur l'observance du fond ; le SABA est de secours ; l'éducation inhalatoire est répétée et personnalisée."
@@ -142,18 +142,18 @@ const questions: Question[] = [
     id: 9,
     type: 'single',
     category: 'Asthme',
-    question: 'Priorité en cas d'exacerbation suspectée :',
-    options: ['Reporter toute prise en charge', 'Conseiller d'augmenter le SABA sans évaluation', 'Orienter selon plan d'action et signes de gravité', 'Arrêter le CSI'],
+    question: 'Priorité en cas d\'exacerbation suspectée :',
+    options: ['Reporter toute prise en charge', 'Conseiller d\'augmenter le SABA sans évaluation', 'Orienter selon plan d\'action et signes de gravité', 'Arrêter le CSI'],
     correct: 2,
     explanation: "On s'appuie sur le plan d'action et la recherche de signes de gravité ; pas d'arrêt sauvage du traitement de fond."
   },
 
-  // ——— AVK (3)
+  // AVK (3)
   {
     id: 10,
     type: 'single',
     category: 'AVK',
-    question: 'Message central sur l'alimentation et la vitamine K :',
+    question: 'Message central sur l\'alimentation et la vitamine K :',
     options: ['Éviter définitivement les légumes verts', 'Stabiliser les apports sans faire de variations brutales', 'Faire des cures "détox" très vertes', 'Supprimer toute huile végétale'],
     correct: 1,
     explanation: "On recherche la stabilité des apports en vitamine K ; pas d'interdiction absolue mais éviter les variations rapides."
@@ -165,24 +165,24 @@ const questions: Question[] = [
     question: 'Précautions / interactions à rappeler (plusieurs réponses) :',
     options: [
       'AINS/aspirine sans avis : à éviter',
-      'Millepertuis : contre‑indiqué',
+      'Millepertuis : contre-indiqué',
       'Adaptation de dose par le patient selon son ressenti',
       'Carnet AVK à jour et carte anticoagulant sur soi'
     ],
     correctAnswers: [0, 1, 3],
-    explanation: "AINS/aspirine augmentent le risque hémorragique ; le millepertuis est contre‑indiqué ; traçabilité indispensable ; jamais d'auto‑adaptation."
+    explanation: "AINS/aspirine augmentent le risque hémorragique ; le millepertuis est contre-indiqué ; traçabilité indispensable ; jamais d'auto-adaptation."
   },
   {
     id: 12,
     type: 'single',
     category: 'AVK',
     question: 'Conduite correcte si INR très élevé + signes hémorragiques :',
-    options: ['Poursuivre et recontrôler plus tard', 'Suspendre l'AVK et orienter immédiatement pour avis médical', 'Doubler la dose suivante', 'Ignorer si pas de douleur'],
+    options: ['Poursuivre et recontrôler plus tard', 'Suspendre l\'AVK et orienter immédiatement pour avis médical', 'Doubler la dose suivante', 'Ignorer si pas de douleur'],
     correct: 1,
     explanation: "Signe d'alarme : arrêt temporaire et orientation immédiate ; adaptation selon protocole médical (vitamine K possible)."
   },
 
-  // ——— AOD (3)
+  // AOD (3)
   {
     id: 13,
     type: 'multi',
@@ -201,10 +201,10 @@ const questions: Question[] = [
     id: 14,
     type: 'single',
     category: 'AOD',
-    question: 'Couple antidote — molécule correctement associé :',
-    options: ['Idarucizumab — dabigatran', 'Andexanet alfa — dabigatran', 'Vitamine K — apixaban', 'Aucun antidote n'existe'],
+    question: 'Couple antidote - molécule correctement associé :',
+    options: ['Idarucizumab - dabigatran', 'Andexanet alfa - dabigatran', 'Vitamine K - apixaban', 'Aucun antidote n\'existe'],
     correct: 0,
-    explanation: "Idarucizumab pour le dabigatran ; andexanet alfa pour les anti‑Xa (apixaban, rivaroxaban, ± édoxaban selon indications locales)."
+    explanation: "Idarucizumab pour le dabigatran ; andexanet alfa pour les anti-Xa (apixaban, rivaroxaban, ± édoxaban selon indications locales)."
   },
   {
     id: 15,
@@ -212,7 +212,7 @@ const questions: Question[] = [
     category: 'AOD',
     question: 'Avant une chirurgie à risque hémorragique :',
     options: [
-      'Arrêt généralement 24–48 h selon risque et fonction rénale (décision médicale)',
+      'Arrêt généralement 24-48 h selon risque et fonction rénale (décision médicale)',
       'Poursuite systématique',
       'Relais HBPM automatique pour tous',
       'Doubler la dose la veille'
@@ -307,7 +307,7 @@ const QCMBloc2: React.FC = () => {
       : pct >= 70
       ? { text: 'Très bien ! Bon niveau', icon: <Award className="w-8 h-8" />, color: 'text-indigo-600' }
       : pct >= 50
-      ? { text: 'Correct — à consolider', icon: <Target className="w-8 h-8" />, color: 'text-emerald-600' }
+      ? { text: 'Correct - à consolider', icon: <Target className="w-8 h-8" />, color: 'text-emerald-600' }
       : { text: 'À retravailler', icon: <CheckCircle2 className="w-8 h-8" />, color: 'text-rose-600' };
 
     return (
@@ -315,7 +315,7 @@ const QCMBloc2: React.FC = () => {
         <div className="max-w-5xl w-full bg-white/90 rounded-3xl p-8 shadow-xl border border-slate-200">
           <div className="text-center mb-8">
             <div className={`inline-flex ${msg.color} mb-4`}>{msg.icon}</div>
-            <h2 className="text-4xl font-bold text-slate-900 mb-2">Résultats — QCM Bloc 2</h2>
+            <h2 className="text-4xl font-bold text-slate-900 mb-2">Résultats - QCM Bloc 2</h2>
             <p className="text-2xl text-slate-700">{msg.text}</p>
           </div>
 
@@ -371,7 +371,7 @@ const QCMBloc2: React.FC = () => {
       <div className="p-6 border-b border-slate-200 bg-white/80 backdrop-blur">
         <div className="max-w-5xl mx-auto">
           <div className="flex justify-between items-center mb-4">
-            <h1 className="text-2xl font-bold text-slate-900">QCM — Bloc 2 : Femme enceinte • Opioïdes • Asthme • AVK • AOD</h1>
+            <h1 className="text-2xl font-bold text-slate-900">QCM - Bloc 2 : Femme enceinte • Opioïdes • Asthme • AVK • AOD</h1>
             <div className="flex items-center gap-4">
               <span className="text-slate-600">Question {qIndex + 1}/{total}</span>
               <div className="bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm">
@@ -480,7 +480,7 @@ const QCMBloc2: React.FC = () => {
       <div className="p-4 border-t border-slate-200 bg-white/80 backdrop-blur">
         <div className="max-w-5xl mx-auto flex items-center justify-between text-sm text-slate-600">
           <span>© Contenu réalisé par le Docteur Dan Amzallag.</span>
-          <span>Bloc 2 — QCM général</span>
+          <span>Bloc 2 - QCM général</span>
         </div>
       </div>
     </div>
